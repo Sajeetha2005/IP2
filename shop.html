@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Shopping System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #f8cdda, #1da1f2);
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      color: #4a148c;
+      margin-top: 40px;
+    }
+
+    .product {
+      width: 100px;
+      height: 140px;
+      border: 2px solid #2196f3;
+      border-radius: 10px;
+      background-color: #e3f2fd;
+      margin: 10px;
+      display: inline-block;
+      text-align: center;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+      cursor: grab;
+    }
+
+    .product img {
+      border-radius: 5px;
+    }
+
+    #cart {
+      width: 350px;
+      min-height: 200px;
+      border: 3px dashed #4caf50;
+      background: #ffffff;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 15px;
+      transition: background-color 0.3s ease;
+    }
+
+    #cart.highlight {
+      background-color: #d0f0c0;
+    }
+
+    video, audio {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    form {
+      margin-top: 30px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    }
+
+    form input, form select, form button {
+      margin-bottom: 10px;
+      width: 100%;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛍️ Online Shopping System</h1>
+
+  <!-- 1. Image Map Navigation -->
+  <h2>Product Categories (Image Map)</h2>
+  <img src="workplace.jpg" alt="Workplace" usemap="#workmap" width="600" height="400"
+       onerror="this.src='https://via.placeholder.com/600x400.png?text=Product+Categories'">
+  <map name="workmap">
+    <area shape="rect" coords="50,50,200,150" alt="Computer" href="#computer">
+    <area shape="circle" coords="400,100,50" alt="Phone" href="#phone">
+    <area shape="poly" coords="300,250,350,300,250,300" alt="Coffee" href="#coffee">
+  </map>
+
+  <h3 id="computer">💻 Computer Section</h3>
+  <p>Explore computers and accessories here.</p>
+
+  <h3 id="phone">📱 Phone Section</h3>
+  <p>Explore smartphones and gadgets here.</p>
+
+  <h3 id="coffee">☕ Coffee Section</h3>
+  <p>Shop coffee, mugs, and more.</p>
+
+  <!-- 2. Geolocation -->
+  <h2>Your Location (Geolocation)</h2>
+  <button onclick="getLocation()">📍 Get My Location</button>
+  <p id="demo"></p>
+
+  <!-- 3. Drag and Drop -->
+  <h2>Products (Drag and Drop)</h2>
+
+  <div class="product" id="laptop" draggable="true" ondragstart="drag(event)">
+    <img src="laptop.jpg" alt="Laptop" width="100" height="100"
+         onerror="this.src='https://via.placeholder.com/100?text=Laptop'"><br>
+    Laptop
+  </div>
+
+  <div class="product" id="phone" draggable="true" ondragstart="drag(event)">
+    <img src="phone.jpg" alt="Phone" width="100" height="100"
+         onerror="this.src='https://via.placeholder.com/100?text=Phone'"><br>
+    Phone
+  </div>
+
+  <div class="product" id="coffee" draggable="true" ondragstart="drag(event)">
+    <img src="coffee.jpeg" alt="Coffee" width="100" height="100"
+         onerror="this.src='https://via.placeholder.com/100?text=Coffee'"><br>
+    Coffee
+  </div>
+
+  <h3>Shopping Cart (Drop Items Here)</h3>
+  <div id="cart" ondrop="drop(event)" ondragover="allowDrop(event)" ondragenter="highlight(event)" ondragleave="unhighlight(event)">
+    Drop your items here
+  </div>
+
+  <!-- 4. Product Video -->
+  <h2>Product Demo (Video)</h2>
+  <video controls>
+    <source src="demo.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 5. Product Audio -->
+  <h2>Product Audio (Description)</h2>
+  <audio controls>
+    <source src="audio.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- 6. Purchase Form -->
+  <h2>Purchase Form</h2>
+  <form>
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required>
+
+    <label for="product">Select Product:</label>
+    <select id="product" required>
+      <option>Laptop</option>
+      <option>Phone</option>
+      <option>Coffee</option>
+    </select>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" min="1" value="1" required>
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <!-- JavaScript -->
+  <script>
+    // Geolocation
+    var x = document.getElementById("demo");
+
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        x.innerHTML = "Geolocation is not supported by this browser.";
+      }
+    }
+
+    function showPosition(position) {
+      x.innerHTML = "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude;
+    }
+
+    function showError(error) {
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          x.innerHTML = "User denied the request for Geolocation.";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          x.innerHTML = "Location information is unavailable.";
+          break;
+        case error.TIMEOUT:
+          x.innerHTML = "The request to get user location timed out.";
+          break;
+        case error.UNKNOWN_ERROR:
+          x.innerHTML = "An unknown error occurred.";
+          break;
+      }
+    }
+
+    // Drag and Drop
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+
+    function drag(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+      ev.preventDefault();
+      var data = ev.dataTransfer.getData("text");
+      var draggedElement = document.getElementById(data);
+      var clone = draggedElement.cloneNode(true);
+      clone.id = data + "-clone-" + Date.now();
+      clone.setAttribute("draggable", "false");
+      ev.target.appendChild(clone);
+      ev.target.classList.remove("highlight");
+    }
+
+    function highlight(ev) {
+      if (ev.target.id === "cart") {
+        ev.target.classList.add("highlight");
+      }
+    }
+
+    function unhighlight(ev) {
+      if (ev.target.id === "cart") {
+        ev.target.classList.remove("highlight");
+      }
+    }
+  </script>
+
+</body>
+</html>
